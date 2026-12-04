@@ -28,12 +28,12 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, getDocs, getDoc, setDoc, updateDoc, runTransaction, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { firebaseConfig } from "./firebase-config.js";
+import { firebaseConfig } from "./firebase-config.js?v=20261204-1";
 
 const $=id=>document.getElementById(id);
 const sections=["landing","authPanel","dashboard","projectView"];
 let auth=null,db=null,currentUser=null,currentProject=null,authMode="login";
-const configured=firebaseConfig && firebaseConfig.apiKey && !String(firebaseConfig.apiKey).includes("YOUR_");
+const configured=Boolean(firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId && !String(firebaseConfig.apiKey).includes("YOUR_") && !String(firebaseConfig.projectId).includes("YOUR_"));
 if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);onAuthStateChanged(auth,user=>{currentUser=user;renderAuthState();});}
 else{$("appMessage")?.classList.add("hidden");}
 function show(id){sections.forEach(s=>$(s).classList.toggle("hidden",s!==id));}
