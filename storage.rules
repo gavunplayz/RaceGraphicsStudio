@@ -1,0 +1,26 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function projectDoc(projectId) {
+      return firestore.get(/databases/(default)/documents/projects/$(projectId));
+    }
+    function isProjectMember(projectId) {
+      return signedIn()
+        && projectDoc(projectId).data.memberIds.hasAny([request.auth.uid]);
+    }
+    function isProjectOwner(projectId) {
+      return signedIn()
+        && projectDoc(projectId).data.ownerId == request.auth.uid;
+    }
+
+    // Project artwork: team logos, driver portraits, sponsor marks, and uploaded graphics.
+    match /project-assets/{projectId}/{fileName} {
+      allow read: if isProjectMember(projectId);
+      allow create, update: if isProjectMember(projectId)
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/(png|jpeg|webp|gif|svg\\+xml)');
+      allow delete: if isProjectOwner(projectId);
+    }
+  }
+}
