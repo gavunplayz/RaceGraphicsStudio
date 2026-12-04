@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function projectPath(projectId) {
+      return /databases/$(database)/documents/projects/$(projectId);
+    }
+    function isMember(projectId) {
+      return signedIn()
+        && exists(projectPath(projectId))
+        && request.auth.uid in get(projectPath(projectId)).data.memberIds;
+    }
+    function isOwner(projectId) {
+      return signedIn()
+        && exists(projectPath(projectId))
+        && get(projectPath(projectId)).data.ownerId == request.auth.uid;
+    }
+    function canEdit(projectId) {
+      return isMember(projectId);
+    }
+
+    // Slugs are globally reserved so two users cannot create the same project URL.
+    match /projectSlugs/{slug} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.projectId is string
+        && getAfter(projectPath(request.resource.data.projectId)).data.ownerId == request.auth.uid;
+      allow delete: if signedIn()
+        && resource.data.ownerId == request.auth.uid;
+      allow update: if false;
+    }
+
+    match /projects/{projectId} {
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.memberIds == [request.auth.uid]
+        && request.resource.data.members.size() == 1
+        && request.resource.data.members[0].uid == request.auth.uid
+        && request.resource.data.members[0].role == "owner"
+        && request.resource.data.name is string
+        && request.resource.data.slug is string
+        && request.resource.data.accessMode in ["private", "invite-user", "invite-link", "request-link"];
+      allow read: if signedIn() && request.auth.uid in resource.data.memberIds;
+      allow update: if isOwner(projectId)
+        || (isMember(projectId)
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(["updatedAt"]));
+      allow delete: if isOwner(projectId);
+
+      match /events/{eventId} {
+        allow read: if isMember(projectId);
+        allow create: if isMember(projectId)
+          && request.resource.data.name is string
+          && request.resource.data.drivers is list
+          && request.resource.data.drivers.size() <= 100;
+        allow update: if canEdit(projectId)
+          && request.resource.data.drivers.size() <= 100;
+        allow delete: if isOwner(projectId);
+      }
+
+      match /scenes/{sceneId} {
+        allow read: if isMember(projectId);
+        allow create, update: if canEdit(projectId);
+        allow delete: if isOwner(projectId);
+        match /overlays/{overlayId} {
+          allow read: if isMember(projectId);
+          allow create, update: if canEdit(projectId);
+          allow delete: if isOwner(projectId);
+        }
+      }
+
+      match /members/{userId} {
+        allow read: if isMember(projectId);
+        allow create, update, delete: if isOwner(projectId);
+      }
+
+      match /accessRequests/{requestId} {
+        allow create: if signedIn()
+          && request.resource.data.userId == request.auth.uid
+          && request.resource.data.status == "pending"
+          && get(projectPath(projectId)).data.accessMode == "request-link";
+        allow read, update, delete: if isOwner(projectId);
+      }
+
+      match /invites/{inviteId} {
+        allow read, create, update, delete: if isOwner(projectId);
+      }
+    }
+  }
+}
