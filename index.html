@@ -192,7 +192,7 @@ async function openRaceControl(){
     $p("syncActive").onclick=async()=>{const fresh=await getDoc(eventRef),ids=fresh.data().activeDriverIds||[];const snap=await getDocs(collection(db,"projects",currentProject.id,"drivers"));const freshDrivers=snap.docs.map(d=>({id:d.id,...d.data()}));const entries=[...(rc.entries||[])];const existing=new Set(entries.map(e=>e.driverId));freshDrivers.filter(d=>ids.includes(d.id)&&!existing.has(d.id)).forEach(d=>entries.push({driverId:d.id,status:"Running",bestLapMs:null,lastLapMs:null}));rc.entries=entries.filter(e=>ids.includes(e.driverId));await persist({entries:rc.entries});renderEntries();};
     function renderEntries(){
       const list=$p("raceEntryList");list.innerHTML="";
-      const mode=rc.mode||"practice",isRace=mode==="race",timed=mode==="practice"||(mode==="qualifying"&&rc.qualifyingTimed!==false);
+      const mode=rc.mode||"practice",isRace=mode==="race",manualOrder=isRace||(mode==="qualifying"&&rc.qualifyingTimed===false),timed=mode==="practice"||(mode==="qualifying"&&rc.qualifyingTimed!==false);
       const sorted=[...rc.entries].sort((x,y)=>manualOrder?((x.position||999)-(y.position||999)):((x.bestLapMs||Infinity)-(y.bestLapMs||Infinity)));
       sorted.forEach((entry,index)=>{
         const d=driverById.get(entry.driverId);if(!d)return;
