@@ -7,7 +7,7 @@
 <title>Race Graphics Studio</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1118;--panel:#121d28;--panel2:#1a2937;--line:#2a3b4c;--text:#edf3f8;--muted:#9aabba;--blue:#2878c8;--blue2:#165b9f;--green:#29a36a;--red:#d95d5d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:white;font-weight:650}button:hover{filter:brightness(1.12)}button.secondary{background:var(--panel2);border:1px solid var(--line)}button.danger{background:#7e3038} .driver-list{display:grid;gap:10px;margin-top:16px}.driver-row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0e1822}.driver-avatar{width:54px;height:54px;border-radius:8px;object-fit:cover;background:var(--panel2)}.driver-actions{display:flex;gap:8px;flex-wrap:wrap}.driver-actions button{padding:7px 10px;font-size:13px}.active-toggle{min-width:110px}.driver-empty{padding:24px;text-align:center;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#0d1620;color:var(--text)}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.topbar{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid var(--line);background:#101a24;position:sticky;top:0;z-index:5}.brand{font-weight:850;letter-spacing:.04em;display:flex;gap:10px;align-items:center}.flag{background:var(--blue);padding:6px 9px;border-radius:6px}.wrap{max-width:1180px;margin:0 auto;padding:38px 24px}.hero{padding:60px 0 36px;max-width:760px}.eyebrow{color:#79baff;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:800}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.02;margin:12px 0}.hero p{font-size:18px;color:var(--muted);max-width:650px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px}.card h3{margin:0 0 7px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.auth{max-width:440px;margin:45px auto}.auth h2{margin-top:0}.formrow{margin:14px 0}.formrow label{margin-top:0}.notice{padding:12px 14px;border-radius:8px;background:#152b40;border:1px solid #28537b;color:#c8e3ff;margin:14px 0}.error{background:#351c22;border-color:#71323d;color:#ffc5ca}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#1b354b;color:#b8dcff;font-size:12px}.project{min-height:170px;display:flex;flex-direction:column;justify-content:space-between}.project h3{font-size:20px}.empty{padding:38px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.modalback{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:18px;z-index:10}.modal{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.status{color:#9fe0bd}.footer{padding:30px 5vw;color:var(--muted);border-top:1px solid var(--line);font-size:12px;margin-top:70px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:white;font-weight:650}button:hover{filter:brightness(1.12)}button.secondary{background:var(--panel2);border:1px solid var(--line)}button.danger{background:#7e3038} .driver-list{display:grid;gap:10px;margin-top:16px}.driver-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0e1822}.driver-actions{display:flex;gap:8px;flex-wrap:wrap}.driver-actions button{padding:7px 10px;font-size:13px}.active-toggle{min-width:110px}.driver-empty{padding:24px;text-align:center;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#0d1620;color:var(--text)}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.topbar{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid var(--line);background:#101a24;position:sticky;top:0;z-index:5}.brand{font-weight:850;letter-spacing:.04em;display:flex;gap:10px;align-items:center}.flag{background:var(--blue);padding:6px 9px;border-radius:6px}.wrap{max-width:1180px;margin:0 auto;padding:38px 24px}.hero{padding:60px 0 36px;max-width:760px}.eyebrow{color:#79baff;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:800}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.02;margin:12px 0}.hero p{font-size:18px;color:var(--muted);max-width:650px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px}.card h3{margin:0 0 7px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.auth{max-width:440px;margin:45px auto}.auth h2{margin-top:0}.formrow{margin:14px 0}.formrow label{margin-top:0}.notice{padding:12px 14px;border-radius:8px;background:#152b40;border:1px solid #28537b;color:#c8e3ff;margin:14px 0}.error{background:#351c22;border-color:#71323d;color:#ffc5ca}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#1b354b;color:#b8dcff;font-size:12px}.project{min-height:170px;display:flex;flex-direction:column;justify-content:space-between}.project h3{font-size:20px}.empty{padding:38px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.modalback{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:18px;z-index:10}.modal{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.status{color:#9fe0bd}.footer{padding:30px 5vw;color:var(--muted);border-top:1px solid var(--line);font-size:12px;margin-top:70px}
 @media(max-width:600px){.topbar{padding:0 16px}.wrap{padding:25px 16px}.hero{padding:36px 0 22px}.hide-mobile{display:none}}
 </style>
 </head>
@@ -28,14 +28,13 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove, runTransaction, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 import { firebaseConfig } from "./firebase-config.js?v=20261204-1";
 
 const $=id=>document.getElementById(id);
 const sections=["landing","authPanel","dashboard","projectView"];
-let auth=null,db=null,storage=null,currentUser=null,currentProject=null,authMode="login";
+let auth=null,db=null,currentUser=null,currentProject=null,authMode="login",raceClockInterval=null;
 const configured=Boolean(firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId && !String(firebaseConfig.apiKey).includes("YOUR_") && !String(firebaseConfig.projectId).includes("YOUR_"));
-if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);storage=getStorage(app);onAuthStateChanged(auth,user=>{currentUser=user;renderAuthState();});}
+if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);onAuthStateChanged(auth,user=>{currentUser=user;renderAuthState();});}
 else{$("appMessage")?.classList.add("hidden");}
 function show(id){sections.forEach(s=>$(s).classList.toggle("hidden",s!==id));}
 function message(id,text,error=false){const el=$(id);el.textContent=text;el.classList.remove("hidden","error");if(error)el.classList.add("error");}
@@ -79,8 +78,6 @@ async function openDriverManager(){
     list.innerHTML="";
     drivers.forEach(driver=>{
       const row=document.createElement("div");row.className="driver-row";
-      if(driver.imageUrl){const img=document.createElement("img");img.className="driver-avatar";img.src=driver.imageUrl;img.alt="";row.append(img);}
-      else{const avatar=document.createElement("div");avatar.className="driver-avatar";avatar.style.display="grid";avatar.style.placeItems="center";avatar.textContent=driver.number||"—";row.append(avatar);}
       const info=document.createElement("div");const name=document.createElement("strong");name.textContent=driver.name||"Unnamed driver";
       const details=document.createElement("div");details.className="muted small";details.textContent=["#"+(driver.number||"—"),driver.team||"No team",driver.sponsor||"No sponsor"].join(" · ");
       info.append(name,details);row.append(info);
@@ -99,31 +96,19 @@ function openDriverEditor(driver=null){
     '<label>Car number</label><input id="driverNumber" maxlength="12" placeholder="e.g. 48">'+
     '<label>Team</label><input id="driverTeam" maxlength="70" placeholder="Team name">'+
     '<label>Sponsor</label><input id="driverSponsor" maxlength="70" placeholder="Primary sponsor">'+
-    '<label>Driver image (optional)</label><input id="driverImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif">'+
-    '<p class="muted small">Images are uploaded to Firebase Storage. Maximum file size: 10 MB. Car numbers may be shared by multiple drivers.</p>'+
-    (editing&&driver.imageUrl?'<p class="small muted">An image is already saved. Choose a new file to replace it.</p>':'');
+    '<p class="muted small">Car numbers may be shared by multiple drivers.</p>';
   modal(editing?"Edit driver":"Add driver",body,editing?"Save changes":"Add driver",async b=>{
     const name=b.querySelector("#driverName").value.trim();
     if(!name)throw Error("Enter the driver's name.");
     const number=b.querySelector("#driverNumber").value.trim();
     const team=b.querySelector("#driverTeam").value.trim();
-    const sponsor=b.querySelector("#driverSponsor").value.trim();
-    const file=b.querySelector("#driverImage").files[0];
-    if(file&&file.size>10*1024*1024)throw Error("Choose an image smaller than 10 MB.");
-    if(file&&!/^image\/(png|jpeg|webp|gif)$/.test(file.type))throw Error("Use a PNG, JPG, WEBP, or GIF image.");
+    const sponsor=b.querySelector("#driverSponsor").value;
     const driverRef=editing?doc(db,"projects",currentProject.id,"drivers",driver.id):doc(collection(db,"projects",currentProject.id,"drivers"));
     if(!editing){
       const count=await getDocs(collection(db,"projects",currentProject.id,"drivers"));
       if(count.size>=100)throw Error("This project already has 100 drivers.");
     }
-    let imageUrl=driver?.imageUrl||"",imagePath=driver?.imagePath||"";
-    if(file){
-      const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"img";
-      imagePath="project-assets/"+currentProject.id+"/driver-"+driverRef.id+"-"+Date.now()+"."+ext;
-      const uploaded=await uploadBytes(storageRef(storage,imagePath),file,{contentType:file.type});
-      imageUrl=await getDownloadURL(uploaded.ref);
-    }
-    const data={name,number,team,sponsor,imageUrl,imagePath,updatedAt:serverTimestamp()};
+    const data={name,number,team,sponsor,updatedAt:serverTimestamp()};
     if(editing)await updateDoc(driverRef,data);
     else{
       await setDoc(driverRef,{...data,createdAt:serverTimestamp()});
@@ -142,7 +127,107 @@ function openDriverEditor(driver=null){
 }
 
 $("scenesBtn").onclick=()=>showTool("Scene manager","Scenes contain multiple overlays. Each overlay and each individual graphic element has its own visibility toggle. Scene publishing and the visual canvas are coming in the next milestone.");
-$("raceBtn").onclick=()=>showTool("Race control","Practice uses timed laps; qualifying supports timed or untimed sessions; race mode supports manually moving drivers up and down with automatic position reordering and statuses including DNQ, DNS, DNF, DSQ, and Finished.");
+$("raceBtn").onclick=()=>openRaceControl();
+
+function formatLap(ms){
+  if(!Number.isFinite(ms)||ms<=0)return "—";
+  const mins=Math.floor(ms/60000),secs=Math.floor((ms%60000)/1000),millis=Math.floor(ms%1000);
+  return mins+":"+String(secs).padStart(2,"0")+"."+String(millis).padStart(3,"0");
+}
+function parseLap(value){
+  const match=String(value).trim().match(/^(?:(\\d+):)?([0-5]?\\d)\\.(\\d{1,3})$/);
+  if(!match)return null;
+  const mins=Number(match[1]||0),secs=Number(match[2]),ms=Number((match[3]+"00").slice(0,3));
+  return (mins*60+secs)*1000+ms;
+}
+function defaultRaceControl(){
+  return {mode:"practice",qualifyingTimed:true,durationMinutes:20,status:"idle",elapsedMs:0,startedAtMs:null,entries:[]};
+}
+async function openRaceControl(){
+  if(!currentProject||!db)return;
+  if(raceClockInterval){clearInterval(raceClockInterval);raceClockInterval=null;}
+  const eventRef=doc(db,"projects",currentProject.id,"events",currentProject.currentEventId);
+  $("projectTools").classList.remove("hidden");$("projectTools").innerHTML="";
+  const heading=document.createElement("div");heading.className="eyebrow";heading.textContent="Live session management";
+  const title=document.createElement("h2");title.textContent="Race Control";title.style.margin="4px 0 16px";
+  const loading=document.createElement("p");loading.className="muted";loading.textContent="Loading event and drivers…";
+  $("projectTools").append(heading,title,loading);$("projectTools").scrollIntoView({behavior:"smooth",block:"start"});
+  try{
+    const [eventSnap,driverSnap]=await Promise.all([getDoc(eventRef),getDocs(collection(db,"projects",currentProject.id,"drivers"))]);
+    if(!eventSnap.exists())throw Error("The current event could not be found.");
+    const eventData=eventSnap.data(),drivers=driverSnap.docs.map(d=>({id:d.id,...d.data()}));
+    const activeIds=eventData.activeDriverIds||[];
+    const activeDrivers=drivers.filter(d=>activeIds.includes(d.id));
+    let rc={...defaultRaceControl(),...(eventData.raceControl||{})};
+    const known=new Set(rc.entries.map(e=>e.driverId));
+    activeDrivers.forEach(d=>{if(!known.has(d.id))rc.entries.push({driverId:d.id,status:"Running",bestLapMs:null,lastLapMs:null});});
+    rc.entries=rc.entries.filter(e=>activeIds.includes(e.driverId));
+    const driverById=new Map(drivers.map(d=>[d.id,d]));
+    const persist=async patch=>{rc={...rc,...patch};await updateDoc(eventRef,{raceControl:rc,updatedAt:serverTimestamp()});};
+    const panel=document.createElement("div");panel.id="raceControlPanel";$("projectTools").replaceChildren(heading,title,panel);
+    const settings=document.createElement("div");settings.className="grid";
+    settings.innerHTML='<article class="card"><label for="sessionMode">Session type</label><select id="sessionMode"><option value="practice">Practice</option><option value="qualifying">Qualifying</option><option value="race">Race</option></select><div id="qualifyingOption" class="hidden"><label for="qualifyingTimed">Qualifying format</label><select id="qualifyingTimed"><option value="true">Timed qualifying</option><option value="false">Untimed qualifying</option></select></div><label for="sessionDuration">Session length (minutes)</label><input id="sessionDuration" type="number" min="1" max="1440" value="20"><p class="muted small">Session settings are saved to this event.</p></article><article class="card"><div class="eyebrow">Session clock</div><div id="sessionClock" style="font-size:36px;font-weight:850;font-variant-numeric:tabular-nums">00:00</div><div id="sessionState" class="muted">Not started</div><div class="row" style="margin-top:14px"><button id="sessionStart">Start</button><button id="sessionPause" class="secondary">Pause</button><button id="sessionFinish" class="secondary">Finish</button><button id="sessionReset" class="danger">Reset</button></div></article></div><div class="row between" style="margin-top:20px"><div><h3 style="margin:0">Active driver order</h3><p class="muted small" id="entrySummary"></p></div><button id="syncActive" class="secondary">Refresh active drivers</button></div><div id="raceEntryList" class="driver-list"></div>';
+    panel.append(settings);
+    const $p=id=>panel.querySelector("#"+id);
+    $p("sessionMode").value=rc.mode||"practice";$p("qualifyingTimed").value=String(rc.qualifyingTimed!==false);$p("sessionDuration").value=rc.durationMinutes||20;
+    const showQual=()=>{$p("qualifyingOption").classList.toggle("hidden",$p("sessionMode").value!=="qualifying");};
+    showQual();
+    $p("sessionMode").onchange=async()=>{showQual();await persist({mode:$p("sessionMode").value});renderEntries();};
+    $p("qualifyingTimed").onchange=async()=>{await persist({qualifyingTimed:$p("qualifyingTimed").value==="true"});renderEntries();};
+    $p("sessionDuration").onchange=async()=>{const n=Number($p("sessionDuration").value);if(!Number.isInteger(n)||n<1||n>1440){$p("sessionDuration").value=rc.durationMinutes||20;return;}await persist({durationMinutes:n});};
+    function elapsedNow(){return (rc.elapsedMs||0)+(rc.status==="running"&&rc.startedAtMs?Date.now()-rc.startedAtMs:0);}
+    function drawClock(){
+      const elapsed=Math.max(0,elapsedNow()),total=(rc.durationMinutes||20)*60000,remaining=Math.max(0,total-elapsed);
+      const seconds=Math.floor(remaining/1000),display=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+      $p("sessionClock").textContent=display;
+      $p("sessionState").textContent=rc.status==="running"?"Session running":rc.status==="paused"?"Session paused":rc.status==="finished"?"Session finished":"Not started";
+      $p("sessionStart").disabled=rc.status==="running"||rc.status==="finished";
+      $p("sessionPause").disabled=rc.status!=="running";
+      if(rc.status==="running"&&elapsed>=total){rc.elapsedMs=total;rc.startedAtMs=null;rc.status="finished";persist({elapsedMs:total,startedAtMs:null,status:"finished"}).catch(()=>{});drawClock();}
+    }
+    $p("sessionStart").onclick=async()=>{await persist({status:"running",startedAtMs:Date.now()});drawClock();};
+    $p("sessionPause").onclick=async()=>{const elapsed=elapsedNow();await persist({status:"paused",elapsedMs:elapsed,startedAtMs:null});drawClock();};
+    $p("sessionFinish").onclick=async()=>{await persist({status:"finished",elapsedMs:elapsedNow(),startedAtMs:null});drawClock();};
+    $p("sessionReset").onclick=async()=>{if(!confirm("Reset the session clock? Driver results and order will be kept."))return;await persist({status:"idle",elapsedMs:0,startedAtMs:null});drawClock();};
+    $p("syncActive").onclick=async()=>{const fresh=await getDoc(eventRef),ids=fresh.data().activeDriverIds||[];const snap=await getDocs(collection(db,"projects",currentProject.id,"drivers"));const freshDrivers=snap.docs.map(d=>({id:d.id,...d.data()}));const entries=[...(rc.entries||[])];const existing=new Set(entries.map(e=>e.driverId));freshDrivers.filter(d=>ids.includes(d.id)&&!existing.has(d.id)).forEach(d=>entries.push({driverId:d.id,status:"Running",bestLapMs:null,lastLapMs:null}));rc.entries=entries.filter(e=>ids.includes(e.driverId));await persist({entries:rc.entries});renderEntries();};
+    function renderEntries(){
+      const list=$p("raceEntryList");list.innerHTML="";
+      const mode=rc.mode||"practice",isRace=mode==="race",timed=mode==="practice"||(mode==="qualifying"&&rc.qualifyingTimed!==false);
+      const sorted=[...rc.entries].sort((x,y)=>isRace?((x.position||999)-(y.position||999)):((x.bestLapMs||Infinity)-(y.bestLapMs||Infinity)));
+      sorted.forEach((entry,index)=>{
+        const d=driverById.get(entry.driverId);if(!d)return;
+        const row=document.createElement("div");row.className="driver-row";
+        const info=document.createElement("div");
+        const name=document.createElement("strong");name.textContent=(isRace?(index+1)+". ":"")+(d.number?"#"+d.number+" ":"")+d.name;
+        const detail=document.createElement("div");detail.className="muted small";detail.textContent=[d.team||"No team",isRace?"Position "+(index+1):"Best lap "+formatLap(entry.bestLapMs)].join(" · ");
+        info.append(name,detail);row.append(info);
+        const actions=document.createElement("div");actions.className="driver-actions";
+        if(isRace){
+          const up=document.createElement("button");up.className="secondary";up.textContent="↑";up.disabled=index===0;up.title="Move up";up.onclick=()=>moveEntry(entry.driverId,-1);
+          const down=document.createElement("button");down.className="secondary";down.textContent="↓";down.disabled=index===sorted.length-1;down.title="Move down";down.onclick=()=>moveEntry(entry.driverId,1);
+          actions.append(up,down);
+        }else if(timed){
+          const time=document.createElement("input");time.placeholder="1:24.350";time.setAttribute("aria-label","Lap time for "+d.name);time.style.width="120px";
+          const addTime=document.createElement("button");addTime.textContent="Add lap";addTime.onclick=async()=>{const ms=parseLap(time.value);if(!ms){alert("Enter a lap time like 1:24.350 or 24.350.");return;}const updated=rc.entries.map(e=>e.driverId===entry.driverId?{...e,lastLapMs:ms,bestLapMs:e.bestLapMs?Math.min(e.bestLapMs,ms):ms}:e);await persist({entries:updated});renderEntries();};actions.append(time,addTime);
+        }
+        const status=document.createElement("select");status.style.width="125px";["Running","Finished","DNQ","DNS","DNF","DSQ"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;status.append(o);});status.value=entry.status||"Running";status.onchange=async()=>{const updated=rc.entries.map(e=>e.driverId===entry.driverId?{...e,status:status.value}:e);await persist({entries:updated});renderEntries();};actions.append(status);
+        row.append(actions);list.append(row);
+      });
+      $p("entrySummary").textContent=sorted.length+" active drivers · "+(isRace?"Manual running order":timed?"Fastest lap order":"Untimed qualifying order");
+      if(!sorted.length)list.innerHTML='<div class="driver-empty">No active drivers. Activate drivers in Driver Management first.</div>';
+    }
+    async function moveEntry(driverId,direction){
+      const ordered=[...rc.entries].sort((x,y)=>(x.position||999)-(y.position||999));
+      const from=ordered.findIndex(e=>e.driverId===driverId),to=from+direction;if(from<0||to<0||to>=ordered.length)return;
+      [ordered[from],ordered[to]]=[ordered[to],ordered[from]];
+      const updated=ordered.map((e,i)=>({...e,position:i+1}));
+      await persist({entries:updated});renderEntries();
+    }
+    if(rc.mode==="race"){const ordered=[...rc.entries].sort((x,y)=>(x.position||999)-(y.position||999));rc.entries=ordered.map((e,i)=>({...e,position:i+1}));}
+    renderEntries();drawClock();
+    raceClockInterval=setInterval(drawClock,500);
+  }catch(err){loading.className="notice error";loading.textContent=err.message;}
+}
 function showTool(title,desc){$("projectTools").classList.remove("hidden");$("projectTools").innerHTML="";const h=document.createElement("h3");h.textContent=title;const p=document.createElement("p");p.className="muted";p.textContent=desc;$("projectTools").append(h,p);$("projectTools").scrollIntoView({behavior:"smooth",block:"center"});}
 if(!configured){show("landing");$("showLogin").onclick=()=>{showAuth("login");message("authMessage","Firebase is not configured yet. Add your Firebase web app settings to firebase-config.js, then reload.",true);};$("showRegister").onclick=()=>{showAuth("register");message("authMessage","Firebase is not configured yet. Add your Firebase web app settings to firebase-config.js, then reload.",true);};}
 const path=decodeURIComponent(location.pathname.split("/").filter(Boolean).pop()||"");if(path&&path!=="index.html"&&path!=="RaceGraphicsStudio"){$("landing").classList.add("hidden");$("authPanel").classList.add("hidden");const note=document.createElement("div");note.className="notice";note.textContent="Project output route detected: "+path+". The OBS scene renderer will be enabled after scene publishing is implemented.";document.querySelector("main").prepend(note);}
