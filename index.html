@@ -166,12 +166,18 @@ async function openRaceControl(){
     const persist=async patch=>{rc={...rc,...patch};await updateDoc(eventRef,{raceControl:rc,updatedAt:serverTimestamp()});};
     const panel=document.createElement("div");panel.id="raceControlPanel";$("projectTools").replaceChildren(heading,title,panel);
     const settings=document.createElement("div");settings.className="grid";
-    settings.innerHTML='<article class="card"><label for="sessionMode">Session type</label><select id="sessionMode"><option value="practice">Practice</option><option value="qualifying">Qualifying</option><option value="race">Race</option></select><div id="qualifyingOption" class="hidden"><label for="qualifyingTimed">Qualifying format</label><select id="qualifyingTimed"><option value="true">Timed qualifying</option><option value="false">Untimed qualifying</option></select></div><label for="sessionDuration">Session length (minutes)</label><input id="sessionDuration" type="number" min="1" max="1440" value="20"><p class="muted small">Session settings are saved to this event.</p></article><article class="card"><div class="eyebrow">Session clock</div><div id="sessionClock" style="font-size:36px;font-weight:850;font-variant-numeric:tabular-nums">00:00</div><div id="sessionState" class="muted">Not started</div><div class="row" style="margin-top:14px"><button id="sessionStart">Start</button><button id="sessionPause" class="secondary">Pause</button><button id="sessionFinish" class="secondary">Finish</button><button id="sessionReset" class="danger">Reset</button></div></article></div><div class="row between" style="margin-top:20px"><div><h3 style="margin:0">Active driver order</h3><p class="muted small" id="entrySummary"></p></div><button id="syncActive" class="secondary">Refresh active drivers</button></div><div id="raceEntryList" class="driver-list"></div>';
+    settings.innerHTML='<article class="card"><label for="sessionMode">Session type</label><select id="sessionMode"><option value="practice">Practice</option><option value="qualifying">Qualifying</option><option value="race">Race</option></select><div id="qualifyingOption" class="hidden"><label for="qualifyingTimed">Qualifying format</label><select id="qualifyingTimed"><option value="true">Timed qualifying</option><option value="false">Untimed qualifying</option></select></div><label for="sessionDuration">Session length (minutes)</label><input id="sessionDuration" type="number" min="1" max="1440" value="20"><p class="muted small">Session settings are saved to this event.</p></article><article class="card"><div class="eyebrow">Session clock</div><div id="sessionClock" style="font-size:36px;font-weight:850;font-variant-numeric:tabular-nums">00:00</div><div id="sessionState" class="muted">Not started</div><div class="row" style="margin-top:14px"><button id="sessionStart">Start</button><button id="sessionPause" class="secondary">Pause</button><button id="sessionFinish" class="secondary">Finish</button><button id="sessionReset" class="danger">Reset</button></div></article><article class="card"><div class="eyebrow">Race control indicators</div><label for="raceFlag">Track flag</label><select id="raceFlag"><option value="none">No flag</option><option value="green">Green flag</option><option value="yellow">Yellow flag</option><option value="red">Red flag</option><option value="white">White flag</option><option value="checkered">Checkered flag</option></select><div id="raceLapsBox" class="hidden"><label for="totalLaps">Total race laps</label><input id="totalLaps" type="number" min="1" max="9999" value="50"><label>Laps remaining</label><div class="row"><button id="lapDown" class="secondary" type="button">↓</button><strong id="lapsRemaining" style="font-size:25px;min-width:48px;text-align:center">50</strong><button id="lapUp" class="secondary" type="button">↑</button></div><p class="muted small">Use the arrows to update laps remaining during the race.</p></div></article></div><div class="row between" style="margin-top:20px"><div><h3 style="margin:0">Active driver order</h3><p class="muted small" id="entrySummary"></p></div><button id="syncActive" class="secondary">Refresh active drivers</button></div><div id="raceEntryList" class="driver-list"></div>';
     panel.append(settings);
     const $p=id=>panel.querySelector("#"+id);
     $p("sessionMode").value=rc.mode||"practice";$p("qualifyingTimed").value=String(rc.qualifyingTimed!==false);$p("sessionDuration").value=rc.durationMinutes||20;
-    const showQual=()=>{$p("qualifyingOption").classList.toggle("hidden",$p("sessionMode").value!=="qualifying");};
+    rc.flag=rc.flag||"none";rc.totalLaps=Number(rc.totalLaps)||50;rc.lapsRemaining=Number.isFinite(Number(rc.lapsRemaining))?Math.max(0,Number(rc.lapsRemaining)):rc.totalLaps;
+    $p("raceFlag").value=rc.flag;$p("totalLaps").value=rc.totalLaps;$p("lapsRemaining").textContent=rc.lapsRemaining;
+    const showQual=()=>{$p("qualifyingOption").classList.toggle("hidden",$p("sessionMode").value!=="qualifying");$p("raceLapsBox").classList.toggle("hidden",$p("sessionMode").value!=="race");};
     showQual();
+    $p("raceFlag").onchange=async()=>{await persist({flag:$p("raceFlag").value});};
+    $p("totalLaps").onchange=async()=>{const n=Number($p("totalLaps").value);if(!Number.isInteger(n)||n<1||n>9999){$p("totalLaps").value=rc.totalLaps;return;}const remaining=Math.min(rc.lapsRemaining,n);$p("lapsRemaining").textContent=remaining;await persist({totalLaps:n,lapsRemaining:remaining});};
+    async function adjustLaps(delta){const remaining=Math.max(0,Math.min(rc.totalLaps,rc.lapsRemaining+delta));$p("lapsRemaining").textContent=remaining;await persist({lapsRemaining:remaining});}
+    $p("lapDown").onclick=()=>adjustLaps(-1);$p("lapUp").onclick=()=>adjustLaps(1);
     $p("sessionMode").onchange=async()=>{showQual();await persist({mode:$p("sessionMode").value});renderEntries();};
     $p("qualifyingTimed").onchange=async()=>{await persist({qualifyingTimed:$p("qualifyingTimed").value==="true"});renderEntries();};
     $p("sessionDuration").onchange=async()=>{const n=Number($p("sessionDuration").value);if(!Number.isInteger(n)||n<1||n>1440){$p("sessionDuration").value=rc.durationMinutes||20;return;}await persist({durationMinutes:n});};
@@ -193,13 +199,13 @@ async function openRaceControl(){
     function renderEntries(){
       const list=$p("raceEntryList");list.innerHTML="";
       const mode=rc.mode||"practice",isRace=mode==="race",manualOrder=isRace||(mode==="qualifying"&&rc.qualifyingTimed===false),timed=mode==="practice"||(mode==="qualifying"&&rc.qualifyingTimed!==false);
-      const sorted=[...rc.entries].sort((x,y)=>manualOrder?((x.position||999)-(y.position||999)):((x.bestLapMs||Infinity)-(y.bestLapMs||Infinity)));
+      const sorted=[...rc.entries].sort((x,y)=>manualOrder?((x.position||999)-(y.position||999)):mode==="qualifying"?((x.qualifyingTimeMs||Infinity)-(y.qualifyingTimeMs||Infinity)):((x.bestLapMs||Infinity)-(y.bestLapMs||Infinity)));
       sorted.forEach((entry,index)=>{
         const d=driverById.get(entry.driverId);if(!d)return;
         const row=document.createElement("div");row.className="driver-row";
         const info=document.createElement("div");
         const name=document.createElement("strong");name.textContent=(manualOrder?(index+1)+". ":"")+(d.number?"#"+d.number+" ":"")+d.name;
-        const detail=document.createElement("div");detail.className="muted small";detail.textContent=[d.team||"No team",manualOrder?"Order "+(index+1):"Best lap "+formatLap(entry.bestLapMs)].join(" · ");
+        const detail=document.createElement("div");detail.className="muted small";detail.textContent=[d.team||"No team",manualOrder?"Order "+(index+1):mode==="qualifying"?"Qualifying time "+formatLap(entry.qualifyingTimeMs):"Best lap "+formatLap(entry.bestLapMs)].join(" · ");
         info.append(name,detail);row.append(info);
         const actions=document.createElement("div");actions.className="driver-actions";
         if(manualOrder){
@@ -207,13 +213,13 @@ async function openRaceControl(){
           const down=document.createElement("button");down.className="secondary";down.textContent="↓";down.disabled=index===sorted.length-1;down.title="Move down";down.onclick=()=>moveEntry(entry.driverId,1);
           actions.append(up,down);
         }else if(timed){
-          const time=document.createElement("input");time.placeholder="1:24.350";time.setAttribute("aria-label","Lap time for "+d.name);time.style.width="120px";
-          const addTime=document.createElement("button");addTime.textContent="Add lap";addTime.onclick=async()=>{const ms=parseLap(time.value);if(!ms){alert("Enter a lap time like 1:24.350 or 24.350.");return;}const updated=rc.entries.map(e=>e.driverId===entry.driverId?{...e,lastLapMs:ms,bestLapMs:e.bestLapMs?Math.min(e.bestLapMs,ms):ms}:e);await persist({entries:updated});renderEntries();};actions.append(time,addTime);
+          const time=document.createElement("input");time.placeholder="1:24.350";time.setAttribute("aria-label",(mode==="qualifying"?"Qualifying time for ":"Lap time for ")+d.name);time.style.width="120px";
+          const addTime=document.createElement("button");addTime.textContent=mode==="qualifying"?"Set time":"Add lap";addTime.onclick=async()=>{const ms=parseLap(time.value);if(!ms){alert("Enter a time like 1:24.350 or 24.350.");return;}const updated=rc.entries.map(e=>e.driverId===entry.driverId?(mode==="qualifying"?{...e,qualifyingTimeMs:ms}:{...e,lastLapMs:ms,bestLapMs:e.bestLapMs?Math.min(e.bestLapMs,ms):ms}):e);await persist({entries:updated});renderEntries();};actions.append(time,addTime);
         }
         const status=document.createElement("select");status.style.width="125px";["Running","Finished","DNQ","DNS","DNF","DSQ"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;status.append(o);});status.value=entry.status||"Running";status.onchange=async()=>{const updated=rc.entries.map(e=>e.driverId===entry.driverId?{...e,status:status.value}:e);await persist({entries:updated});renderEntries();};actions.append(status);
         row.append(actions);list.append(row);
       });
-      $p("entrySummary").textContent=sorted.length+" active drivers · "+(manualOrder?"Manual running order":timed?"Fastest lap order":"Untimed qualifying order");
+      $p("entrySummary").textContent=sorted.length+" active drivers · "+(manualOrder?"Manual running order":mode==="qualifying"?"Qualifying time order":timed?"Fastest lap order":"Untimed qualifying order");
       if(!sorted.length)list.innerHTML='<div class="driver-empty">No active drivers. Activate drivers in Driver Management first.</div>';
     }
     async function moveEntry(driverId,direction){
