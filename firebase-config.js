@@ -1,11 +1,10 @@
-// Replace these placeholders with the Firebase Web App configuration.
-// Firebase Console → Project settings → Your apps → SDK setup and configuration.
-// This file is public in a browser app. Never put service-account keys or private secrets here.
+// Firebase Web App configuration for Race Graphics Studio.
+// This browser configuration is public. Never put service-account keys or private secrets here.
 export const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+  apiKey: "AIzaSyCI15fHrkdIxKHm1u95ZtsTS68u7HDcnKI",
+  authDomain: "rps-battle-royale-6068a.firebaseapp.com",
+  projectId: "rps-battle-royale-6068a",
+  storageBucket: "rps-battle-royale-6068a.firebasestorage.app",
+  messagingSenderId: "277942493038",
+  appId: "1:277942493038:web:06bfd58bc617958756ab7f"
 };
