@@ -7,7 +7,7 @@
 <title>Race Graphics Studio</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1118;--panel:#121d28;--panel2:#1a2937;--line:#2a3b4c;--text:#edf3f8;--muted:#9aabba;--blue:#2878c8;--blue2:#165b9f;--green:#29a36a;--red:#d95d5d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:white;font-weight:650}button:hover{filter:brightness(1.12)}button.secondary{background:var(--panel2);border:1px solid var(--line)}button.danger{background:#7e3038}input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#0d1620;color:var(--text)}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.topbar{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid var(--line);background:#101a24;position:sticky;top:0;z-index:5}.brand{font-weight:850;letter-spacing:.04em;display:flex;gap:10px;align-items:center}.flag{background:var(--blue);padding:6px 9px;border-radius:6px}.wrap{max-width:1180px;margin:0 auto;padding:38px 24px}.hero{padding:60px 0 36px;max-width:760px}.eyebrow{color:#79baff;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:800}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.02;margin:12px 0}.hero p{font-size:18px;color:var(--muted);max-width:650px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px}.card h3{margin:0 0 7px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.auth{max-width:440px;margin:45px auto}.auth h2{margin-top:0}.formrow{margin:14px 0}.formrow label{margin-top:0}.notice{padding:12px 14px;border-radius:8px;background:#152b40;border:1px solid #28537b;color:#c8e3ff;margin:14px 0}.error{background:#351c22;border-color:#71323d;color:#ffc5ca}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#1b354b;color:#b8dcff;font-size:12px}.project{min-height:170px;display:flex;flex-direction:column;justify-content:space-between}.project h3{font-size:20px}.empty{padding:38px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.modalback{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:18px;z-index:10}.modal{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.status{color:#9fe0bd}.footer{padding:30px 5vw;color:var(--muted);border-top:1px solid var(--line);font-size:12px;margin-top:70px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:white;font-weight:650}button:hover{filter:brightness(1.12)}button.secondary{background:var(--panel2);border:1px solid var(--line)}button.danger{background:#7e3038} .driver-list{display:grid;gap:10px;margin-top:16px}.driver-row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0e1822}.driver-avatar{width:54px;height:54px;border-radius:8px;object-fit:cover;background:var(--panel2)}.driver-actions{display:flex;gap:8px;flex-wrap:wrap}.driver-actions button{padding:7px 10px;font-size:13px}.active-toggle{min-width:110px}.driver-empty{padding:24px;text-align:center;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#0d1620;color:var(--text)}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.topbar{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid var(--line);background:#101a24;position:sticky;top:0;z-index:5}.brand{font-weight:850;letter-spacing:.04em;display:flex;gap:10px;align-items:center}.flag{background:var(--blue);padding:6px 9px;border-radius:6px}.wrap{max-width:1180px;margin:0 auto;padding:38px 24px}.hero{padding:60px 0 36px;max-width:760px}.eyebrow{color:#79baff;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:800}.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.02;margin:12px 0}.hero p{font-size:18px;color:var(--muted);max-width:650px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px}.card h3{margin:0 0 7px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.auth{max-width:440px;margin:45px auto}.auth h2{margin-top:0}.formrow{margin:14px 0}.formrow label{margin-top:0}.notice{padding:12px 14px;border-radius:8px;background:#152b40;border:1px solid #28537b;color:#c8e3ff;margin:14px 0}.error{background:#351c22;border-color:#71323d;color:#ffc5ca}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#1b354b;color:#b8dcff;font-size:12px}.project{min-height:170px;display:flex;flex-direction:column;justify-content:space-between}.project h3{font-size:20px}.empty{padding:38px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.modalback{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:18px;z-index:10}.modal{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.status{color:#9fe0bd}.footer{padding:30px 5vw;color:var(--muted);border-top:1px solid var(--line);font-size:12px;margin-top:70px}
 @media(max-width:600px){.topbar{padding:0 16px}.wrap{padding:25px 16px}.hero{padding:36px 0 22px}.hide-mobile{display:none}}
 </style>
 </head>
@@ -27,14 +27,15 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, getDocs, getDoc, setDoc, updateDoc, runTransaction, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove, runTransaction, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 import { firebaseConfig } from "./firebase-config.js?v=20261204-1";
 
 const $=id=>document.getElementById(id);
 const sections=["landing","authPanel","dashboard","projectView"];
-let auth=null,db=null,currentUser=null,currentProject=null,authMode="login";
+let auth=null,db=null,storage=null,currentUser=null,currentProject=null,authMode="login";
 const configured=Boolean(firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId && !String(firebaseConfig.apiKey).includes("YOUR_") && !String(firebaseConfig.projectId).includes("YOUR_"));
-if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);onAuthStateChanged(auth,user=>{currentUser=user;renderAuthState();});}
+if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);storage=getStorage(app);onAuthStateChanged(auth,user=>{currentUser=user;renderAuthState();});}
 else{$("appMessage")?.classList.add("hidden");}
 function show(id){sections.forEach(s=>$(s).classList.toggle("hidden",s!==id));}
 function message(id,text,error=false){const el=$(id);el.textContent=text;el.classList.remove("hidden","error");if(error)el.classList.add("error");}
@@ -53,7 +54,93 @@ async function openProject(id,p){currentProject={id,...p};$("projectTitle").text
 $("backDashboard").onclick=()=>{show("dashboard");loadProjects();};
 $("changeEventBtn").onclick=()=>{if(!currentProject)return;modal("Change event name",'<label>Event name</label><input id="eventName" maxlength="80" value="'+($("eventTitle").textContent.replace(/"/g,"&quot;"))+'">',"Save event",async b=>{const name=b.querySelector("#eventName").value.trim();if(!name)throw Error("Enter an event name.");await updateDoc(doc(db,"projects",currentProject.id,"events",currentProject.currentEventId),{name,updatedAt:serverTimestamp()});$("eventTitle").textContent=name;$("modalRoot").innerHTML="";});};
 $("editProjectBtn").onclick=()=>{if(!currentProject)return;const owner=currentProject.ownerId===currentUser.uid;modal("Project settings",'<label>Project name (permanent)</label><input id="renameProject" maxlength="60" value="'+currentProject.name.replace(/"/g,"&quot;")+'" '+(owner?"":"disabled")+'><label>Access mode</label><select id="accessMode" '+(owner?"":"disabled")+'><option value="private">Private</option><option value="invite-user">Invite by User</option><option value="invite-link">Invite by Link</option><option value="request-link">Invite Link With Request</option></select><p class="muted small">Renaming a project changes its public slug. Event names never affect the project URL.</p>',"Save settings",async b=>{if(!owner)throw Error("Only the project owner can change settings.");const name=b.querySelector("#renameProject").value.trim(),slug=slugify(name),mode=b.querySelector("#accessMode").value;if(!name||!slug)throw Error("Enter a valid project name.");await runTransaction(db,async tx=>{const newSlugRef=doc(db,"projectSlugs",slug),oldSlugRef=doc(db,"projectSlugs",currentProject.slug);if(slug!==currentProject.slug){const taken=await tx.get(newSlugRef);if(taken.exists())throw Error("That project name is already taken.");tx.set(newSlugRef,{projectId:currentProject.id,ownerId:currentUser.uid,createdAt:serverTimestamp()});tx.delete(oldSlugRef);}tx.update(doc(db,"projects",currentProject.id),{name,slug,accessMode:mode,updatedAt:serverTimestamp()});});currentProject.name=name;currentProject.slug=slug;currentProject.accessMode=mode;$("projectTitle").textContent=name;$("projectMeta").textContent="Project URL slug: /"+slug+" · Access: "+mode;$("outputUrl").textContent=siteBase()+slug;$("modalRoot").innerHTML="";});$("modalRoot").querySelector("#accessMode").value=currentProject.accessMode;};
-$("driverBtn").onclick=()=>showTool("Driver roster","The roster manager is part of the next editor milestone. The data model supports a maximum of 100 permanent project drivers, with event-specific active status.");
+$("driverBtn").onclick=()=>openDriverManager();
+
+async function openDriverManager(){
+  if(!currentProject||!db)return;
+  $("projectTools").classList.remove("hidden");
+  $("projectTools").innerHTML="";
+  const heading=document.createElement("div");heading.className="row between";
+  const title=document.createElement("div");
+  title.innerHTML='<div class="eyebrow">Permanent project roster</div><h2 style="margin:4px 0">Driver management</h2><p class="muted small">Car numbers do not need to be unique. Up to 100 drivers per project.</p>';
+  const add=document.createElement("button");add.textContent="＋ Add driver";add.onclick=()=>openDriverEditor();
+  heading.append(title,add);$("projectTools").append(heading);
+  const status=document.createElement("div");status.className="muted small";status.textContent="Loading drivers…";$("projectTools").append(status);
+  const list=document.createElement("div");list.className="driver-list";$("projectTools").append(list);
+  try{
+    const [driverSnap,eventSnap]=await Promise.all([
+      getDocs(collection(db,"projects",currentProject.id,"drivers")),
+      getDoc(doc(db,"projects",currentProject.id,"events",currentProject.currentEventId))
+    ]);
+    const drivers=driverSnap.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(x.number||"").toString().localeCompare((y.number||"").toString(),undefined,{numeric:true})||String(x.name||"").localeCompare(String(y.name||"")));
+    const activeIds=eventSnap.exists()?(eventSnap.data().activeDriverIds||[]):[];
+    status.textContent=drivers.length+" / 100 drivers · "+activeIds.length+" active for this event";
+    if(!drivers.length){list.innerHTML='<div class="driver-empty">No drivers yet. Add your first driver to this project roster.</div>';return;}
+    list.innerHTML="";
+    drivers.forEach(driver=>{
+      const row=document.createElement("div");row.className="driver-row";
+      if(driver.imageUrl){const img=document.createElement("img");img.className="driver-avatar";img.src=driver.imageUrl;img.alt="";row.append(img);}
+      else{const avatar=document.createElement("div");avatar.className="driver-avatar";avatar.style.display="grid";avatar.style.placeItems="center";avatar.textContent=driver.number||"—";row.append(avatar);}
+      const info=document.createElement("div");const name=document.createElement("strong");name.textContent=driver.name||"Unnamed driver";
+      const details=document.createElement("div");details.className="muted small";details.textContent=["#"+(driver.number||"—"),driver.team||"No team",driver.sponsor||"No sponsor"].join(" · ");
+      info.append(name,details);row.append(info);
+      const actions=document.createElement("div");actions.className="driver-actions";
+      const active=document.createElement("button");active.className="secondary active-toggle";const isActive=activeIds.includes(driver.id);active.textContent=isActive?"Active ✓":"Inactive";active.onclick=async()=>{active.disabled=true;try{const eventRef=doc(db,"projects",currentProject.id,"events",currentProject.currentEventId);await updateDoc(eventRef,{activeDriverIds:isActive?arrayRemove(driver.id):arrayUnion(driver.id),updatedAt:serverTimestamp()});await openDriverManager();}catch(err){message("appMessage",err.message,true);}finally{active.disabled=false;}};
+      const edit=document.createElement("button");edit.className="secondary";edit.textContent="Edit";edit.onclick=()=>openDriverEditor(driver);
+      const remove=document.createElement("button");remove.className="danger";remove.textContent="Delete";remove.onclick=async()=>{if(!confirm("Delete "+(driver.name||"this driver")+" from the permanent project roster?"))return;try{await deleteDoc(doc(db,"projects",currentProject.id,"drivers",driver.id));await updateDoc(doc(db,"projects",currentProject.id,"events",currentProject.currentEventId),{activeDriverIds:arrayRemove(driver.id),updatedAt:serverTimestamp()});await openDriverManager();}catch(err){message("appMessage",err.message,true);}};
+      actions.append(active,edit,remove);row.append(actions);list.append(row);
+    });
+  }catch(err){status.className="notice error";status.textContent=err.message;}
+}
+
+function openDriverEditor(driver=null){
+  const editing=Boolean(driver);
+  const body='<label>Driver name</label><input id="driverName" maxlength="70" placeholder="Driver name" required>'+
+    '<label>Car number</label><input id="driverNumber" maxlength="12" placeholder="e.g. 48">'+
+    '<label>Team</label><input id="driverTeam" maxlength="70" placeholder="Team name">'+
+    '<label>Sponsor</label><input id="driverSponsor" maxlength="70" placeholder="Primary sponsor">'+
+    '<label>Driver image (optional)</label><input id="driverImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif">'+
+    '<p class="muted small">Images are uploaded to Firebase Storage. Maximum file size: 10 MB. Car numbers may be shared by multiple drivers.</p>'+
+    (editing&&driver.imageUrl?'<p class="small muted">An image is already saved. Choose a new file to replace it.</p>':'');
+  modal(editing?"Edit driver":"Add driver",body,editing?"Save changes":"Add driver",async b=>{
+    const name=b.querySelector("#driverName").value.trim();
+    if(!name)throw Error("Enter the driver's name.");
+    const number=b.querySelector("#driverNumber").value.trim();
+    const team=b.querySelector("#driverTeam").value.trim();
+    const sponsor=b.querySelector("#driverSponsor").value.trim();
+    const file=b.querySelector("#driverImage").files[0];
+    if(file&&file.size>10*1024*1024)throw Error("Choose an image smaller than 10 MB.");
+    if(file&&!/^image\/(png|jpeg|webp|gif)$/.test(file.type))throw Error("Use a PNG, JPG, WEBP, or GIF image.");
+    const driverRef=editing?doc(db,"projects",currentProject.id,"drivers",driver.id):doc(collection(db,"projects",currentProject.id,"drivers"));
+    if(!editing){
+      const count=await getDocs(collection(db,"projects",currentProject.id,"drivers"));
+      if(count.size>=100)throw Error("This project already has 100 drivers.");
+    }
+    let imageUrl=driver?.imageUrl||"",imagePath=driver?.imagePath||"";
+    if(file){
+      const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"img";
+      imagePath="project-assets/"+currentProject.id+"/driver-"+driverRef.id+"-"+Date.now()+"."+ext;
+      const uploaded=await uploadBytes(storageRef(storage,imagePath),file,{contentType:file.type});
+      imageUrl=await getDownloadURL(uploaded.ref);
+    }
+    const data={name,number,team,sponsor,imageUrl,imagePath,updatedAt:serverTimestamp()};
+    if(editing)await updateDoc(driverRef,data);
+    else{
+      await setDoc(driverRef,{...data,createdAt:serverTimestamp()});
+      await updateDoc(doc(db,"projects",currentProject.id,"events",currentProject.currentEventId),{activeDriverIds:arrayUnion(driverRef.id),updatedAt:serverTimestamp()});
+    }
+    $("modalRoot").innerHTML="";
+    await openDriverManager();
+  });
+  if(editing){
+    const b=$("modalRoot").querySelector("#modalBody");
+    b.querySelector("#driverName").value=driver.name||"";
+    b.querySelector("#driverNumber").value=driver.number||"";
+    b.querySelector("#driverTeam").value=driver.team||"";
+    b.querySelector("#driverSponsor").value=driver.sponsor||"";
+  }
+}
+
 $("scenesBtn").onclick=()=>showTool("Scene manager","Scenes contain multiple overlays. Each overlay and each individual graphic element has its own visibility toggle. Scene publishing and the visual canvas are coming in the next milestone.");
 $("raceBtn").onclick=()=>showTool("Race control","Practice uses timed laps; qualifying supports timed or untimed sessions; race mode supports manually moving drivers up and down with automatic position reordering and statuses including DNQ, DNS, DNF, DSQ, and Finished.");
 function showTool(title,desc){$("projectTools").classList.remove("hidden");$("projectTools").innerHTML="";const h=document.createElement("h3");h.textContent=title;const p=document.createElement("p");p.className="muted";p.textContent=desc;$("projectTools").append(h,p);$("projectTools").scrollIntoView({behavior:"smooth",block:"center"});}
