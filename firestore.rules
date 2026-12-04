@@ -53,6 +53,14 @@ service cloud.firestore {
             .hasOnly(["updatedAt"]));
       allow delete: if isOwner(projectId);
 
+      match /drivers/{driverId} {
+        allow read: if isMember(projectId);
+        allow read: if isMember(projectId);
+        allow create, update: if canEdit(projectId)
+          && request.resource.data.name is string;
+        allow delete: if canEdit(projectId);
+      }
+
       match /events/{eventId} {
         allow read: if isMember(projectId);
         allow create: if isMemberAfter(projectId)
