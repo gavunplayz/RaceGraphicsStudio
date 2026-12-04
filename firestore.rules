@@ -55,7 +55,6 @@ service cloud.firestore {
 
       match /drivers/{driverId} {
         allow read: if isMember(projectId);
-        allow read: if isMember(projectId);
         allow create, update: if canEdit(projectId)
           && request.resource.data.name is string;
         allow delete: if canEdit(projectId);
