@@ -10,6 +10,11 @@ service cloud.firestore {
         && exists(projectPath(projectId))
         && request.auth.uid in get(projectPath(projectId)).data.memberIds;
     }
+    function isMemberAfter(projectId) {
+      return signedIn()
+        && existsAfter(projectPath(projectId))
+        && request.auth.uid in getAfter(projectPath(projectId)).data.memberIds;
+    }
     function isOwner(projectId) {
       return signedIn()
         && exists(projectPath(projectId))
@@ -50,7 +55,7 @@ service cloud.firestore {
 
       match /events/{eventId} {
         allow read: if isMember(projectId);
-        allow create: if isMember(projectId)
+        allow create: if isMemberAfter(projectId)
           && request.resource.data.name is string
           && request.resource.data.drivers is list
           && request.resource.data.drivers.size() <= 100;
